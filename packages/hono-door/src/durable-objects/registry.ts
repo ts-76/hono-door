@@ -415,7 +415,9 @@ export class Registry extends DurableObject<unknown> {
     }
   }
 
-  listArchiveCandidates(input: RegistryArchiveSearchInput = {}): { links: RegistryArchiveLinkCandidate[] } {
+  listArchiveCandidates(input: RegistryArchiveSearchInput = {}): {
+    links: RegistryArchiveLinkCandidate[]
+  } {
     const q = input.q?.trim()
     const limit = normalizeLimit(input.limit)
     const offset = normalizeOffset(input.offset)

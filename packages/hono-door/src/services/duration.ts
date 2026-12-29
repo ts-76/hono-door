@@ -17,4 +17,3 @@ export function parseDurationSeconds(input: string): number {
   if (unit === 'h') return value * 60 * 60
   return value * 24 * 60 * 60
 }
-

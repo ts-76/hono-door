@@ -6,10 +6,7 @@ export type SqlMigration = {
   run: (storage: DurableObjectStorage) => void
 }
 
-export function runSqlMigrations(
-  storage: DurableObjectStorage,
-  migrations: SqlMigration[],
-): void {
+export function runSqlMigrations(storage: DurableObjectStorage, migrations: SqlMigration[]): void {
   storage.transactionSync(() => {
     storage.sql.exec(`
       CREATE TABLE IF NOT EXISTS _sql_schema_migrations (
@@ -46,10 +43,7 @@ export function runSqlMigrations(
   })
 }
 
-export function addColumnIfMissing(
-  storage: DurableObjectStorage,
-  statement: string,
-): void {
+export function addColumnIfMissing(storage: DurableObjectStorage, statement: string): void {
   // Compatibility escape hatch for objects that already received the column
   // before migrations were tracked. Other SQL errors must remain fatal.
   try {

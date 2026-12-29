@@ -44,7 +44,13 @@ export function renderAdminUiPage(input: AdminUiPageInput = {}) {
   )
 }
 
-function AdminNav({ active, t }: { active: 'issue' | 'links' | 'archive'; t: typeof adminUiText[typeof adminUiDefaultLocale] }) {
+function AdminNav({
+  active,
+  t,
+}: {
+  active: 'issue' | 'links' | 'archive'
+  t: (typeof adminUiText)[typeof adminUiDefaultLocale]
+}) {
   return (
     <nav class="nav">
       <a href="/admin/ui" aria-current={active === 'issue' ? 'page' : undefined}>

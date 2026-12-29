@@ -14,7 +14,11 @@ import type {
   ShortLinkReissuedLink,
 } from './types'
 import type { PublicLinkIssuePolicy, PublicLinkTokenSummary } from './durable-objects/public-link'
-import type { RegistryArchiveLinkCandidate, RegistryArchiveLinkDetail, RegistryLinkSummary } from './durable-objects/registry'
+import type {
+  RegistryArchiveLinkCandidate,
+  RegistryArchiveLinkDetail,
+  RegistryLinkSummary,
+} from './durable-objects/registry'
 import { parseJson, resolve } from './utils'
 
 type CreateAdminApiOptions<T extends HonoEnv> = {
@@ -32,7 +36,9 @@ type CreateAdminApiOptions<T extends HonoEnv> = {
   getArchivedLink(
     c: Context<T>,
     linkId: string,
-  ): Promise<ShortLinkOperationResult<RegistryArchiveLinkDetail & { tokens: PublicLinkTokenSummary[] }>>
+  ): Promise<
+    ShortLinkOperationResult<RegistryArchiveLinkDetail & { tokens: PublicLinkTokenSummary[] }>
+  >
   listLinkTokens(
     c: Context<T>,
     linkId: string,
@@ -75,7 +81,10 @@ const issueTokenSchema = z.object({
 const issuePolicySchema = z.object({
   ttl: z.union([z.string().min(1), z.number().int().positive()]).optional(),
   label: z.string().min(1).nullable().optional(),
-  maxUses: z.union([z.number().int().positive(), z.string().min(1)]).nullable().optional(),
+  maxUses: z
+    .union([z.number().int().positive(), z.string().min(1)])
+    .nullable()
+    .optional(),
 })
 
 const switchRoomSchema = z.object({
@@ -211,7 +220,9 @@ export function createAdminApi<T extends HonoEnv>({
     const conflictingLinkId = usage.linkIds.find((candidate) => candidate !== linkId)
     if (conflictingLinkId !== undefined) {
       return c.json(
-        { error: `roomId "${body.value.roomId}" is already used by link "${conflictingLinkId}". Use a unique roomId.` },
+        {
+          error: `roomId "${body.value.roomId}" is already used by link "${conflictingLinkId}". Use a unique roomId.`,
+        },
         409,
       )
     }
@@ -245,7 +256,9 @@ export function createAdminApi<T extends HonoEnv>({
     if (body.value.body !== undefined) input.body = body.value.body
 
     const result = await room.setState(input)
-    await resolve(config.registry, c).getByName('default').recordRoomSet(c.req.param('roomId'), input)
+    await resolve(config.registry, c)
+      .getByName('default')
+      .recordRoomSet(c.req.param('roomId'), input)
 
     return c.json(result)
   })

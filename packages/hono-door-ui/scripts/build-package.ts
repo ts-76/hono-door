@@ -14,12 +14,5 @@ await build({
   target: 'es2022',
   jsx: 'automatic',
   jsxImportSource: 'hono/jsx',
-  external: [
-    'hono',
-    'hono/*',
-    'hono-door',
-    'qrcode-terminal',
-    'qrcode-terminal/*',
-    'zod',
-  ],
+  external: ['hono', 'hono/*', 'hono-door', 'qrcode-terminal', 'qrcode-terminal/*', 'zod'],
 })

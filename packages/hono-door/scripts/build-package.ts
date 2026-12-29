@@ -14,10 +14,5 @@ await build({
   target: 'es2022',
   jsx: 'automatic',
   jsxImportSource: 'hono/jsx',
-  external: [
-    'cloudflare:workers',
-    'hono',
-    'hono/*',
-    'zod',
-  ],
+  external: ['cloudflare:workers', 'hono', 'hono/*', 'zod'],
 })

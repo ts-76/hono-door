@@ -34,9 +34,7 @@ export function createDoor<T extends HonoEnv = ShortLinkEnv>(
   return createDoorWithOptions(options)
 }
 
-function createDoorWithOptions<T extends HonoEnv>(
-  options: ShortLinkOptions<T>,
-) {
+function createDoorWithOptions<T extends HonoEnv>(options: ShortLinkOptions<T>) {
   const config: DoorConfig<T> = {
     publicLinks: options.publicLinks ?? ((c: Context<T>) => defaultBindings(c).PUBLIC_LINKS),
     rooms: options.rooms ?? ((c: Context<T>) => defaultBindings(c).ROOMS),
