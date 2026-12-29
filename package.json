@@ -20,7 +20,11 @@
     "lint": "vp lint",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
-    "verify": "vp run lint && vp run fmt:check && vp run check"
+    "verify": "vp run lint && vp run fmt:check && vp run check",
+    "verify:release": "vp run verify",
+    "release:plan": "node .github/release-registry.mjs plan",
+    "release:dry-run": "vp run verify && npm pack --dry-run --ignore-scripts --json ./packages/hono-door && npm pack --dry-run --ignore-scripts --json ./packages/hono-door-ui",
+    "release:verify": "node .github/release-registry.mjs verify"
   },
   "dependencies": {
     "hono": "^4.13.28",
