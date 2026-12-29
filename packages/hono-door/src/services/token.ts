@@ -40,4 +40,3 @@ function base64UrlEncode(bytes: Uint8Array): string {
 function hexEncode(bytes: Uint8Array): string {
   return [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('')
 }
-

@@ -10,4 +10,3 @@ healthRoutes.get('/', (c) =>
     service: 'hono-short-link-do',
   }),
 )
-

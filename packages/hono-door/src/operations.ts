@@ -6,7 +6,11 @@ import type {
   PublicLinkStatus,
   PublicLinkTokenSummary,
 } from './durable-objects/public-link'
-import type { RegistryArchiveLinkCandidate, RegistryArchiveLinkDetail, RegistryLinkSummary } from './durable-objects/registry'
+import type {
+  RegistryArchiveLinkCandidate,
+  RegistryArchiveLinkDetail,
+  RegistryLinkSummary,
+} from './durable-objects/registry'
 import { constantTimeEqual } from './services/token'
 import type {
   DoorConfig,
@@ -115,7 +119,7 @@ async function issueLink<T extends HonoEnv>(
 
   const room = normalizeRoomInput(input.room)
   const publicLink = resolve(config.publicLinks, c).getByName(input.linkId)
-  const roomId = room.id ?? input.roomId ?? await publicLink.getCurrentRoomId()
+  const roomId = room.id ?? input.roomId ?? (await publicLink.getCurrentRoomId())
   const availability = await ensureRoomIdAvailable(config, c, input.linkId, roomId)
   if (!availability.ok) return availability
 
@@ -175,7 +179,10 @@ async function listLinks<T extends HonoEnv>(
     value: {
       links: links
         .filter((link): link is RegistryLinkSummary => link !== undefined)
-        .sort((a, b) => a.latestExpiresAt.localeCompare(b.latestExpiresAt) || a.linkId.localeCompare(b.linkId)),
+        .sort(
+          (a, b) =>
+            a.latestExpiresAt.localeCompare(b.latestExpiresAt) || a.linkId.localeCompare(b.linkId),
+        ),
     },
   }
 }
@@ -261,7 +268,9 @@ async function getArchivedLink<T extends HonoEnv>(
   config: DoorConfig<T>,
   c: Context<T>,
   linkId: string,
-): Promise<ShortLinkOperationResult<RegistryArchiveLinkDetail & { tokens: PublicLinkTokenSummary[] }>> {
+): Promise<
+  ShortLinkOperationResult<RegistryArchiveLinkDetail & { tokens: PublicLinkTokenSummary[] }>
+> {
   const registry = resolve(config.registry, c).getByName('default')
   const detail = await registry.getArchiveLink(linkId)
   if (!detail) {
@@ -434,13 +443,15 @@ async function deleteArchivedLink<T extends HonoEnv>(
   }
 }
 
-function activeListedStatus(
-  status: PublicLinkStatus,
-): status is PublicLinkStatus & {
+function activeListedStatus(status: PublicLinkStatus): status is PublicLinkStatus & {
   latestIssuedAt: string
   latestExpiresAt: string
 } {
-  return status.activeTokenCount > 0 && status.latestIssuedAt !== undefined && status.latestExpiresAt !== undefined
+  return (
+    status.activeTokenCount > 0 &&
+    status.latestIssuedAt !== undefined &&
+    status.latestExpiresAt !== undefined
+  )
 }
 
 function parseIssuePolicyInput(
@@ -448,7 +459,9 @@ function parseIssuePolicyInput(
   current: PublicLinkIssuePolicy,
 ): { ok: true; value: PublicLinkIssuePolicy } | { ok: false; error: string } {
   const ttlSeconds =
-    input.ttl === undefined ? { ok: true as const, value: current.ttlSeconds } : parseIssueLinkTtl(input.ttl)
+    input.ttl === undefined
+      ? { ok: true as const, value: current.ttlSeconds }
+      : parseIssueLinkTtl(input.ttl)
   if (!ttlSeconds.ok) {
     return { ok: false, error: ttlSeconds.error }
   }
@@ -507,9 +520,9 @@ function parseIssueLinkTtl(
   return parseDuration(input ?? '1h')
 }
 
-function normalizeRoomInput(
-  input: ShortLinkIssueLinkRoomInput | undefined,
-): { id?: string | undefined } {
+function normalizeRoomInput(input: ShortLinkIssueLinkRoomInput | undefined): {
+  id?: string | undefined
+} {
   if (typeof input === 'string') {
     return { id: input }
   }

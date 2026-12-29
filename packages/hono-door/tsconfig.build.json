@@ -7,9 +7,5 @@
     "outDir": "dist",
     "rootDir": "src"
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "scripts/cloudflare-workers.d.ts"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/cloudflare-workers.d.ts"]
 }

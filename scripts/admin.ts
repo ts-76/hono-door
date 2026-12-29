@@ -65,7 +65,9 @@ async function issueToken(options: CliOptions): Promise<void> {
 async function switchRoom(options: CliOptions): Promise<void> {
   const link = requiredString(options, 'link')
   const roomId = requiredString(options, 'room')
-  const response = await adminFetch(`/admin/links/${encodeURIComponent(link)}/switch-room`, { roomId })
+  const response = await adminFetch(`/admin/links/${encodeURIComponent(link)}/switch-room`, {
+    roomId,
+  })
   console.log(JSON.stringify(response, null, 2))
 }
 

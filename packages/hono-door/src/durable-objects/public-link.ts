@@ -195,10 +195,7 @@ export class PublicLink extends DurableObject<unknown> {
     return { rawToken, tokenHash, createdAt: now, expiresAt, roomId }
   }
 
-  async verifyToken(
-    rawToken: string,
-    options: VerifyTokenOptions = {},
-  ): Promise<PublicLinkAccess> {
+  async verifyToken(rawToken: string, options: VerifyTokenOptions = {}): Promise<PublicLinkAccess> {
     const tokenHash = await hashToken(rawToken)
     const row = this.ctx.storage.sql
       .exec<TokenRow>(
@@ -409,8 +406,7 @@ export class PublicLink extends DurableObject<unknown> {
         maxUses: row.max_uses ?? undefined,
         useCount: row.use_count,
         ttlSeconds:
-          row.ttl_seconds ??
-          Math.max(1, Math.round((row.expires_at - row.created_at) / 1000)),
+          row.ttl_seconds ?? Math.max(1, Math.round((row.expires_at - row.created_at) / 1000)),
         state: tokenState(row, now),
       })),
     }
@@ -448,8 +444,7 @@ export class PublicLink extends DurableObject<unknown> {
         maxUses: row.max_uses ?? undefined,
         useCount: row.use_count,
         ttlSeconds:
-          row.ttl_seconds ??
-          Math.max(1, Math.round((row.expires_at - row.created_at) / 1000)),
+          row.ttl_seconds ?? Math.max(1, Math.round((row.expires_at - row.created_at) / 1000)),
         state: tokenState(row, now),
       })),
     }
@@ -548,8 +543,7 @@ export class PublicLink extends DurableObject<unknown> {
 
     const input: PublicLinkIssuePolicyLike = {
       ttlSeconds:
-        row.ttl_seconds ??
-        Math.max(1, Math.round((row.expires_at - row.created_at) / 1000)),
+        row.ttl_seconds ?? Math.max(1, Math.round((row.expires_at - row.created_at) / 1000)),
     }
     if (row.label !== null) input.label = row.label
     if (row.max_uses !== null) input.maxUses = row.max_uses

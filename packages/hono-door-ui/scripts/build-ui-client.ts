@@ -28,7 +28,7 @@ if (checkOnly) {
   const current = await readFile(outputPath, 'utf8').catch(() => undefined)
   if (current !== output) {
     throw new Error(
-      `Generated admin UI client is stale. Run "bun run --cwd packages/hono-door-ui build:ui-client" and commit ${outputPath}.`,
+      `Generated admin UI client is stale. Run "vp -C packages/hono-door-ui run build:ui-client" and commit ${outputPath}.`,
     )
   }
   process.exit(0)

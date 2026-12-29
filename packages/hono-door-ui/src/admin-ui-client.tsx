@@ -2,7 +2,13 @@
 /// <reference lib="dom" />
 
 import { render, useEffect, useState } from 'hono/jsx/dom'
-import { adminUiDefaultLocale, adminUiText, resolveAdminUiLocale, type AdminUiLocale, type AdminUiText } from './i18n'
+import {
+  adminUiDefaultLocale,
+  adminUiText,
+  resolveAdminUiLocale,
+  type AdminUiLocale,
+  type AdminUiText,
+} from './i18n'
 
 type AdminUiValues = {
   adminToken?: string
@@ -121,13 +127,15 @@ function IssueApp({
   if (!authenticated) {
     return (
       <>
-        {error ? <p class="alert" role="alert">{error}</p> : null}
+        {error ? (
+          <p class="alert" role="alert">
+            {error}
+          </p>
+        ) : null}
         <section class="step">
           <div class="step-body">
             <h2>{t.adminToken}</h2>
-            <p class="hint">
-              {t.adminTokenHint}
-            </p>
+            <p class="hint">{t.adminTokenHint}</p>
             <AdminLoginPanel t={t} onAuthenticated={() => setAuthenticated(true)} />
           </div>
         </section>
@@ -138,15 +146,17 @@ function IssueApp({
   return (
     <>
       <SessionBar t={t} onLogout={logout} />
-      {error ? <p class="alert" role="alert">{error}</p> : null}
+      {error ? (
+        <p class="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
 
       <form method="post" class="steps">
         <section class="step">
           <div class="step-body">
             <h2>{t.issueTitle}</h2>
-            <p class="hint">
-              {t.issueHint}
-            </p>
+            <p class="hint">{t.issueHint}</p>
 
             <div class="form-section">
               <div class="form-section-heading">
@@ -168,7 +178,13 @@ function IssueApp({
                 </label>
                 <label>
                   {t.contentId}
-                  <input name="roomId" required maxLength={128} defaultValue={values.roomId ?? ''} placeholder="room-a" />
+                  <input
+                    name="roomId"
+                    required
+                    maxLength={128}
+                    defaultValue={values.roomId ?? ''}
+                    placeholder="room-a"
+                  />
                   <span class="field-help">{t.contentIdHelp}</span>
                 </label>
               </div>
@@ -182,7 +198,12 @@ function IssueApp({
               <div class="grid">
                 <label>
                   {t.ttl}
-                  <input name="ttl" defaultValue={values.ttl ?? '1h'} placeholder="15m" pattern="[0-9]+[smhd]?" />
+                  <input
+                    name="ttl"
+                    defaultValue={values.ttl ?? '1h'}
+                    placeholder="15m"
+                    pattern="[0-9]+[smhd]?"
+                  />
                   <span class="field-help">{t.ttlHelp}</span>
                 </label>
                 <label>
@@ -200,7 +221,12 @@ function IssueApp({
                 </label>
                 <label>
                   {t.label}
-                  <input name="label" maxLength={80} defaultValue={values.label ?? ''} placeholder="staff" />
+                  <input
+                    name="label"
+                    maxLength={80}
+                    defaultValue={values.label ?? ''}
+                    placeholder="staff"
+                  />
                   <span class="field-help">{t.labelHelp}</span>
                 </label>
               </div>
@@ -268,7 +294,9 @@ function AdminLoginPanel({ t, onAuthenticated }: { t: AdminUiText; onAuthenticat
             type="password"
             autocomplete="current-password"
             value={adminToken}
-            onInput={(event: Event) => setAdminToken((event.target as HTMLInputElement | null)?.value ?? '')}
+            onInput={(event: Event) =>
+              setAdminToken((event.target as HTMLInputElement | null)?.value ?? '')
+            }
             placeholder={t.adminTokenPlaceholder}
           />
         </label>
@@ -276,7 +304,11 @@ function AdminLoginPanel({ t, onAuthenticated }: { t: AdminUiText; onAuthenticat
           {status === 'loading' ? t.loggingIn : t.login}
         </button>
       </form>
-      {status === 'error' ? <p class="alert" role="alert">{error}</p> : null}
+      {status === 'error' ? (
+        <p class="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
     </>
   )
 }
@@ -304,13 +336,19 @@ function SessionBar({ t, onLogout }: { t: AdminUiText; onLogout: () => void }) {
   )
 }
 
-function IssuedResult({ t, result, locale }: { t: AdminUiText; result: AdminUiResult; locale: AdminUiLocale }) {
+function IssuedResult({
+  t,
+  result,
+  locale,
+}: {
+  t: AdminUiText
+  result: AdminUiResult
+  locale: AdminUiLocale
+}) {
   return (
     <section class="result handoff-result" aria-live="polite">
       <h2>{t.issuedComplete}</h2>
-      <p class="one-time-warning">
-        {t.issuedWarning}
-      </p>
+      <p class="one-time-warning">{t.issuedWarning}</p>
       <div class="issued-layout">
         <div class="issued-main">
           <label>
@@ -383,7 +421,11 @@ function LinkListApp({
   }
 
   const loadDetails = async (linkId: string, options: { force?: boolean } = {}) => {
-    if (!options.force && (details[linkId]?.status === 'loaded' || details[linkId]?.status === 'loading')) return
+    if (
+      !options.force &&
+      (details[linkId]?.status === 'loaded' || details[linkId]?.status === 'loading')
+    )
+      return
 
     if (!authenticated) return
 
@@ -473,7 +515,10 @@ function LinkListApp({
         request.headers = { 'Content-Type': 'application/json' }
         request.body = JSON.stringify(input)
       }
-      const response = await fetch(`/admin/ui/api/links/${encodeURIComponent(linkId)}/reissue`, request)
+      const response = await fetch(
+        `/admin/ui/api/links/${encodeURIComponent(linkId)}/reissue`,
+        request,
+      )
 
       if (!response.ok) {
         const error = await responseError(response)
@@ -560,9 +605,7 @@ function LinkListApp({
   if (!authenticated) {
     return (
       <>
-        <p class="hint">
-          {t.activeLinksLoginHint}
-        </p>
+        <p class="hint">{t.activeLinksLoginHint}</p>
         <AdminLoginPanel
           t={t}
           onAuthenticated={() => {
@@ -580,9 +623,7 @@ function LinkListApp({
       <div class="list-header">
         <div>
           <h2>{t.activeLinksSection}</h2>
-          <p class="hint">
-            {t.activeLinksSectionHint}
-          </p>
+          <p class="hint">{t.activeLinksSectionHint}</p>
         </div>
         <form
           class="list-auth"
@@ -596,7 +637,11 @@ function LinkListApp({
           </button>
         </form>
       </div>
-      {status === 'error' ? <p class="alert" role="alert">{error}</p> : null}
+      {status === 'error' ? (
+        <p class="alert" role="alert">
+          {error}
+        </p>
+      ) : null}
       {status === 'loaded' && links.length === 0 ? (
         <p class="empty-state">{t.noActiveLinks}</p>
       ) : null}
@@ -633,21 +678,23 @@ function LinkListApp({
                     }}
                     onArchive={() => void archiveLink(link.linkId)}
                     archiving={pendingArchiveLinkId === link.linkId}
-                    disabled={pendingArchiveLinkId !== undefined || pendingReissueLinkId !== undefined}
+                    disabled={
+                      pendingArchiveLinkId !== undefined || pendingReissueLinkId !== undefined
+                    }
                   />
                 </div>
                 {detailOpen ? (
-                <div class="link-detail-body">
-                  <LinkDetails
-                    state={details[link.linkId]}
-                    t={t}
-                    locale={locale}
-                    onSavePolicy={(input) => void saveIssuePolicy(link.linkId, input)}
-                    onReissue={(input) => void reissueLink(link.linkId, input)}
-                    reissuing={pendingReissueLinkId === link.linkId}
-                    archiving={pendingArchiveLinkId === link.linkId}
-                  />
-                </div>
+                  <div class="link-detail-body">
+                    <LinkDetails
+                      state={details[link.linkId]}
+                      t={t}
+                      locale={locale}
+                      onSavePolicy={(input) => void saveIssuePolicy(link.linkId, input)}
+                      onReissue={(input) => void reissueLink(link.linkId, input)}
+                      reissuing={pendingReissueLinkId === link.linkId}
+                      archiving={pendingArchiveLinkId === link.linkId}
+                    />
+                  </div>
                 ) : null}
               </article>
             )
@@ -713,14 +760,28 @@ function LinkDetails({
   }
 
   if (state.status === 'error') {
-    return <p class="alert" role="alert">{state.error}</p>
+    return (
+      <p class="alert" role="alert">
+        {state.error}
+      </p>
+    )
   }
 
   return (
     <div class="link-details-content">
-      {state.error ? <p class="alert" role="alert">{state.error}</p> : null}
-      {state.message ? <p class="hint status-message" role="status">{state.message}</p> : null}
-      {state.reissueResult ? <ReissuedResult t={t} result={state.reissueResult} locale={locale} /> : null}
+      {state.error ? (
+        <p class="alert" role="alert">
+          {state.error}
+        </p>
+      ) : null}
+      {state.message ? (
+        <p class="hint status-message" role="status">
+          {state.message}
+        </p>
+      ) : null}
+      {state.reissueResult ? (
+        <ReissuedResult t={t} result={state.reissueResult} locale={locale} />
+      ) : null}
       <IssuePolicyForm
         t={t}
         policy={state.policy}
@@ -776,11 +837,15 @@ function IssuePolicyForm({
             <input
               name="ttl"
               value={ttl}
-              onInput={(event: Event) => setTtl((event.target as HTMLInputElement | null)?.value ?? '')}
+              onInput={(event: Event) =>
+                setTtl((event.target as HTMLInputElement | null)?.value ?? '')
+              }
               placeholder="15m"
               pattern="[0-9]+[smhd]?"
             />
-            <span class="field-help">{t.currentSetting}: {formatDuration(policy.ttlSeconds, t)}</span>
+            <span class="field-help">
+              {t.currentSetting}: {formatDuration(policy.ttlSeconds, t)}
+            </span>
           </label>
           <label>
             {t.label}
@@ -788,7 +853,9 @@ function IssuePolicyForm({
               name="label"
               maxLength={80}
               value={label}
-              onInput={(event: Event) => setLabel((event.target as HTMLInputElement | null)?.value ?? '')}
+              onInput={(event: Event) =>
+                setLabel((event.target as HTMLInputElement | null)?.value ?? '')
+              }
               placeholder="reissued"
             />
           </label>
@@ -801,7 +868,9 @@ function IssuePolicyForm({
               min="1"
               step="1"
               value={maxUses}
-              onInput={(event: Event) => setMaxUses((event.target as HTMLInputElement | null)?.value ?? '')}
+              onInput={(event: Event) =>
+                setMaxUses((event.target as HTMLInputElement | null)?.value ?? '')
+              }
               placeholder={t.unlimitedPlaceholder}
             />
           </label>
@@ -838,7 +907,15 @@ function issuePolicyInputFromForm(form: HTMLFormElement, policy: IssuePolicy): I
   }
 }
 
-function ReissuedResult({ t, result, locale }: { t: AdminUiText; result: AdminUiResult; locale: AdminUiLocale }) {
+function ReissuedResult({
+  t,
+  result,
+  locale,
+}: {
+  t: AdminUiText
+  result: AdminUiResult
+  locale: AdminUiLocale
+}) {
   return (
     <section class="reissue-result handoff-result" aria-live="polite">
       <h2>{t.reissuedComplete}</h2>
@@ -913,7 +990,11 @@ function ArchiveApp({
   }
 
   const loadDetail = async (linkId: string, options: { force?: boolean } = {}) => {
-    if (!options.force && (details[linkId]?.status === 'loaded' || details[linkId]?.status === 'loading')) return
+    if (
+      !options.force &&
+      (details[linkId]?.status === 'loaded' || details[linkId]?.status === 'loading')
+    )
+      return
 
     setDetails((current) => ({
       ...current,
@@ -1004,7 +1085,9 @@ function ArchiveApp({
           {t.search}
           <input
             value={query}
-            onInput={(event: Event) => setQuery((event.target as HTMLInputElement | null)?.value ?? '')}
+            onInput={(event: Event) =>
+              setQuery((event.target as HTMLInputElement | null)?.value ?? '')
+            }
             placeholder="linkId / roomId / label / title / body"
           />
         </label>
@@ -1013,10 +1096,12 @@ function ArchiveApp({
         </button>
       </form>
       <p class="hint">{t.archiveSearchHint}</p>
-      {status === 'error' ? <p class="alert" role="alert">{error}</p> : null}
-      {status === 'loaded' && links.length === 0 ? (
-        <p class="empty-state">{t.noArchive}</p>
+      {status === 'error' ? (
+        <p class="alert" role="alert">
+          {error}
+        </p>
       ) : null}
+      {status === 'loaded' && links.length === 0 ? <p class="empty-state">{t.noArchive}</p> : null}
       {links.length > 0 ? (
         <div class="link-list">
           {links.map((link) => (
@@ -1031,7 +1116,11 @@ function ArchiveApp({
                     </div>
                     <div>
                       <dt>{t.latestExpiry}</dt>
-                      <dd>{link.latestExpiresAt ? formatDateTime(link.latestExpiresAt, locale) : t.none}</dd>
+                      <dd>
+                        {link.latestExpiresAt
+                          ? formatDateTime(link.latestExpiresAt, locale)
+                          : t.none}
+                      </dd>
                     </div>
                   </dl>
                 </div>
@@ -1070,14 +1159,27 @@ function ArchiveRowActions({
   return (
     <aside class="archive-actions">
       <PreviewLink t={t} linkId={linkId} room={room} />
-      <button type="button" class="danger archive-delete-button" disabled={deleteDisabled} onClick={onDelete}>
+      <button
+        type="button"
+        class="danger archive-delete-button"
+        disabled={deleteDisabled}
+        onClick={onDelete}
+      >
         {deleting ? t.deletingArchive : t.deleteArchive}
       </button>
     </aside>
   )
 }
 
-function PreviewLink({ t, linkId, room }: { t: AdminUiText; linkId: string; room?: RoomSnapshot | undefined }) {
+function PreviewLink({
+  t,
+  linkId,
+  room,
+}: {
+  t: AdminUiText
+  linkId: string
+  room?: RoomSnapshot | undefined
+}) {
   if (!room) return <p class="hint archive-preview-unavailable">{t.previewUnavailable}</p>
   const previewPath = archivePreviewPath(linkId, room.roomId)
 
@@ -1104,7 +1206,15 @@ function formatTtl(seconds: number): string {
   return String(seconds)
 }
 
-function LinkMeta({ t, link, locale }: { t: AdminUiText; link: Pick<AdminUiResult, 'expiresAt' | 'roomId'>; locale: AdminUiLocale }) {
+function LinkMeta({
+  t,
+  link,
+  locale,
+}: {
+  t: AdminUiText
+  link: Pick<AdminUiResult, 'expiresAt' | 'roomId'>
+  locale: AdminUiLocale
+}) {
   return (
     <dl>
       <div>
@@ -1222,8 +1332,10 @@ function formatDateTime(value: string, locale: AdminUiLocale): string {
 }
 
 function formatDuration(seconds: number, t: AdminUiText): string {
-  if (seconds % 86400 === 0) return t === adminUiText.ja ? `${seconds / 86400}日` : `${seconds / 86400}d`
-  if (seconds % 3600 === 0) return t === adminUiText.ja ? `${seconds / 3600}時間` : `${seconds / 3600}h`
+  if (seconds % 86400 === 0)
+    return t === adminUiText.ja ? `${seconds / 86400}日` : `${seconds / 86400}d`
+  if (seconds % 3600 === 0)
+    return t === adminUiText.ja ? `${seconds / 3600}時間` : `${seconds / 3600}h`
   if (seconds % 60 === 0) return t === adminUiText.ja ? `${seconds / 60}分` : `${seconds / 60}m`
   return t === adminUiText.ja ? `${seconds}秒` : `${seconds}s`
 }
@@ -1257,10 +1369,22 @@ if (issueRoot) {
 
 const listRoot = document.getElementById('admin-link-list-root')
 if (listRoot) {
-  render(<LinkListApp authenticated={Boolean(adminUiPayload.authenticated)} locale={adminUiPayload.locale} />, listRoot)
+  render(
+    <LinkListApp
+      authenticated={Boolean(adminUiPayload.authenticated)}
+      locale={adminUiPayload.locale}
+    />,
+    listRoot,
+  )
 }
 
 const archiveRoot = document.getElementById('admin-archive-root')
 if (archiveRoot) {
-  render(<ArchiveApp authenticated={Boolean(adminUiPayload.authenticated)} locale={adminUiPayload.locale} />, archiveRoot)
+  render(
+    <ArchiveApp
+      authenticated={Boolean(adminUiPayload.authenticated)}
+      locale={adminUiPayload.locale}
+    />,
+    archiveRoot,
+  )
 }

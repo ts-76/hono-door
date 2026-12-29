@@ -42,8 +42,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "bun scripts/build-package.ts && tsc -p tsconfig.build.json",
-    "prepack": "bun run build",
+    "build": "node scripts/build-package.ts && tsc -p tsconfig.build.json",
+    "prepack": "vp run build",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

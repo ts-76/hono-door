@@ -61,7 +61,7 @@ bun add hono-door hono-door-ui
 - Runtime: Cloudflare Workers。Durable Objects と SQLite-backed Durable
   Object classes を使います。
 - Framework: Hono 4.10 以降。
-- Package manager: このリポジトリでは Bun を使います。公開パッケージは
+- Package manager: このリポジトリでは Vite+ 経由で pnpm を使います。公開パッケージは
   Bun、npm、pnpm などでインストールできます。
 - Wrangler config: `PUBLIC_LINKS`, `ROOMS`, `REGISTRY` を bind し、
   `PublicLink`, `Room`, `Registry` に `new_sqlite_classes` migration を
@@ -114,7 +114,7 @@ archive-safe な workflow では、survey/event ごとに新しい `roomId` を�
 1. 依存関係をインストールします。
 
    ```bash
-   bun install
+   vp install --frozen-lockfile
    ```
 
 2. ローカル管理トークンを作ります。
@@ -126,13 +126,13 @@ archive-safe な workflow では、survey/event ごとに新しい `roomId` を�
 3. 依存関係インストール後に Worker types を生成します。
 
    ```bash
-   bun run types
+   vp run types
    ```
 
 4. ローカル Worker を起動します。
 
    ```bash
-   bun run dev
+   vp run dev
    ```
 
 5. Worker の health check を確認します。
@@ -340,7 +340,7 @@ Token issue と terminal QR 表示:
 ```bash
 SHORT_LINK_ADMIN_BASE_URL=http://localhost:8787 \
 SHORT_LINK_ADMIN_TOKEN=local-admin-token \
-bun run token:issue --link summer-event --ttl 1h --room room-a --label staff --max-uses 10
+vp run token:issue --link summer-event --ttl 1h --room room-a --label staff --max-uses 10
 ```
 
 Room content 設定:
@@ -348,7 +348,7 @@ Room content 設定:
 ```bash
 SHORT_LINK_ADMIN_BASE_URL=http://localhost:8787 \
 SHORT_LINK_ADMIN_TOKEN=local-admin-token \
-bun run room:set --room room-a --title "Title" --body "Body"
+vp run room:set --room room-a --title "Title" --body "Body"
 ```
 
 Link の room 切り替え:
@@ -356,7 +356,7 @@ Link の room 切り替え:
 ```bash
 SHORT_LINK_ADMIN_BASE_URL=http://localhost:8787 \
 SHORT_LINK_ADMIN_TOKEN=local-admin-token \
-bun run link:switch --link summer-event --room room-b
+vp run link:switch --link summer-event --room room-b
 ```
 
 現在の CLI は issue、room update、room switch をサポートします。status、revoke、
@@ -402,7 +402,7 @@ issue-policy、reissue、archive は API または UI を使ってください�
 1. production admin secret を設定します。
 
    ```bash
-   bunx wrangler secret put ADMIN_API_TOKEN
+   vp exec wrangler secret put ADMIN_API_TOKEN
    ```
 
 2. `wrangler.jsonc` の `PUBLIC_BASE_URL` が issued URL に使う deployed route
@@ -411,13 +411,13 @@ issue-policy、reissue、archive は API または UI を使ってください�
 3. dry run を実行します。
 
    ```bash
-   bun run deploy:dry-run
+   vp run deploy:dry-run
    ```
 
 4. deploy します。
 
    ```bash
-   bun run deploy
+   vp run deploy
    ```
 
 5. deployed Worker を確認します。
@@ -431,7 +431,7 @@ issue-policy、reissue、archive は API または UI を使ってください�
 コード変更の handoff 前には次を実行します。
 
 ```bash
-bun run check
+vp run check
 ```
 
 ドキュメントだけの変更では、変更した Markdown を読み、command example が

@@ -59,7 +59,9 @@ export type AdminUiShortLink<T extends HonoEnv> = {
   getArchivedLink(
     c: Context<T>,
     linkId: string,
-  ): Promise<ShortLinkOperationResult<RegistryArchiveLinkDetail & { tokens: PublicLinkTokenSummary[] }>>
+  ): Promise<
+    ShortLinkOperationResult<RegistryArchiveLinkDetail & { tokens: PublicLinkTokenSummary[] }>
+  >
   listLinkTokens(
     c: Context<T>,
     linkId: string,
@@ -112,7 +114,10 @@ const adminUiLoginSchema = z.object({
 const adminUiIssuePolicySchema = z.object({
   ttl: z.union([z.string().min(1), z.number().int().positive()]).optional(),
   label: z.string().min(1).nullable().optional(),
-  maxUses: z.union([z.string().min(1), z.number().int().positive()]).nullable().optional(),
+  maxUses: z
+    .union([z.string().min(1), z.number().int().positive()])
+    .nullable()
+    .optional(),
 })
 
 const adminUiSessionSchema = z.object({
@@ -141,13 +146,15 @@ export function createDoorUi<T extends HonoEnv>(
     }),
   )
 
-  routes.get('/ui/client.js', () =>
-    new Response(adminUiClientJs, {
-      headers: {
-        'Content-Type': 'application/javascript; charset=utf-8',
-        'Cache-Control': 'no-store',
-      },
-    }),
+  routes.get(
+    '/ui/client.js',
+    () =>
+      new Response(adminUiClientJs, {
+        headers: {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      }),
   )
   routes.post('/ui/api/session', async (c) => {
     const body = await parseJson(c, adminUiLoginSchema)
@@ -304,11 +311,15 @@ export function createDoorUi<T extends HonoEnv>(
 
   routes.get('/ui/links', async (c) => {
     const session = await readAdminSession(c, shortLink)
-    return c.html(renderAdminLinkListPage({ authenticated: session.ok, locale: getAdminUiLocale(c) }))
+    return c.html(
+      renderAdminLinkListPage({ authenticated: session.ok, locale: getAdminUiLocale(c) }),
+    )
   })
   routes.get('/ui/archive', async (c) => {
     const session = await readAdminSession(c, shortLink)
-    return c.html(renderAdminArchivePage({ authenticated: session.ok, locale: getAdminUiLocale(c) }))
+    return c.html(
+      renderAdminArchivePage({ authenticated: session.ok, locale: getAdminUiLocale(c) }),
+    )
   })
   routes.get('/ui/archive/:linkId/rooms/:roomId/preview', async (c) => {
     const session = await readAdminSession(c, shortLink)
@@ -419,10 +430,7 @@ function getAdminUiLocale<T extends HonoEnv>(c: Context<T>): AdminUiLocale {
 async function parseJson<T extends HonoEnv, Schema extends z.ZodType>(
   c: Context<T>,
   schema: Schema,
-): Promise<
-  | { ok: true; value: z.infer<Schema> }
-  | { ok: false; response: Response }
-> {
+): Promise<{ ok: true; value: z.infer<Schema> } | { ok: false; response: Response }> {
   const json = await c.req.json().catch(() => undefined)
   const result = schema.safeParse(json)
 
@@ -539,10 +547,7 @@ function formValues(body: Record<string, unknown> | undefined): AdminUiValues {
   }
 }
 
-function formString(
-  body: Record<string, unknown> | undefined,
-  key: string,
-): string | undefined {
+function formString(body: Record<string, unknown> | undefined, key: string): string | undefined {
   const value = body?.[key]
   if (typeof value !== 'string') {
     return undefined
@@ -573,9 +578,5 @@ function toAdminUiResult(result: ShortLinkIssuedLink): AdminUiResult {
   }
 }
 
-export {
-  generateQrCodeSvg,
-  renderAdminLinkListPage,
-  renderAdminUiPage,
-}
+export { generateQrCodeSvg, renderAdminLinkListPage, renderAdminUiPage }
 export type { AdminUiPageInput, AdminUiResult, AdminUiValues } from './admin-ui'

@@ -11,8 +11,8 @@ code instead of describing planned behavior as if it exists.
 Prefix shell commands with `rtk`.
 
 ```bash
-rtk bun run check
-rtk bun run dev
+rtk vp run check
+rtk vp run dev
 rtk rg -n "PublicLink|Room" src packages wrangler.jsonc
 ```
 
@@ -93,8 +93,8 @@ Use the smallest verification that matches the change:
 
 - Docs only: inspect changed Markdown and cross-check examples against the files
   listed in the source-of-truth checklist.
-- Code or config change: run `rtk bun run check`.
-- Local runtime behavior: run `rtk bun run dev`, then verify `/health`, issue a
+- Code or config change: run `rtk vp run check`.
+- Local runtime behavior: run `rtk vp run dev`, then verify `/health`, issue a
   token, open the returned public URL, check status, and revoke the token hash
   through the admin API.
 

@@ -4,10 +4,7 @@ import { z } from 'zod'
 import { parseDurationSeconds } from './services/duration'
 import type { Resolver } from './types'
 
-export function resolve<T extends HonoEnv, Value>(
-  value: Resolver<T, Value>,
-  c: Context<T>,
-): Value {
+export function resolve<T extends HonoEnv, Value>(value: Resolver<T, Value>, c: Context<T>): Value {
   return typeof value === 'function' ? (value as (context: Context<T>) => Value)(c) : value
 }
 
@@ -18,10 +15,7 @@ export function setVariable<T extends HonoEnv>(c: Context<T>, key: string, value
 export async function parseJson<T extends HonoEnv, Schema extends z.ZodTypeAny>(
   c: Context<T>,
   schema: Schema,
-): Promise<
-  | { ok: true; value: z.infer<Schema> }
-  | { ok: false; response: Response }
-> {
+): Promise<{ ok: true; value: z.infer<Schema> } | { ok: false; response: Response }> {
   const json = await c.req.json().catch(() => undefined)
   const result = schema.safeParse(json)
 

@@ -2,11 +2,7 @@ import type { Context, Env as HonoEnv, MiddlewareHandler } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 
 import { constantTimeEqual } from './services/token'
-import type {
-  DoorConfig,
-  ShortLinkContext,
-  ShortLinkProtectOptions,
-} from './types'
+import type { DoorConfig, ShortLinkContext, ShortLinkProtectOptions } from './types'
 import { bearerToken, resolve, setVariable } from './utils'
 
 export function createProtect<T extends HonoEnv>(

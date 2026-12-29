@@ -5,7 +5,4 @@ const packageJson = JSON.parse(await readFile(rootPackageJsonPath, 'utf8'))
 
 delete packageJson.workspaces
 
-await writeFile(
-  rootPackageJsonPath,
-  `${JSON.stringify(packageJson, null, 2)}\n`,
-)
+await writeFile(rootPackageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`)
