@@ -7,16 +7,35 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  id-token: write
+  contents: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  approval-policy:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require the protected npm environment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/environments/npm-production" | jq -e '
+            .deployment_branch_policy.custom_branch_policies == true and
+            any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true
+              and [.reviewers[].reviewer.id] == [108617014])'
+
   release:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    environment: npm-production
+    needs: approval-policy
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -49,7 +68,7 @@ jobs:
           npm --version
 
       - name: Upgrade npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@11.21.3 --ignore-scripts
 
       - name: Show npm version after upgrade
         run: npm --version
