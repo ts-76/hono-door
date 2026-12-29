@@ -59,7 +59,7 @@ output. That CLI dependency is separate from the `hono-door` core package.
 - Runtime: Cloudflare Workers with Durable Objects and SQLite-backed Durable
   Object classes.
 - Framework: Hono 4.10 or newer.
-- Package manager: Bun is used in this repository. Published packages can be
+- Package manager: This repository uses pnpm through Vite+. Published packages can be
   installed with Bun, npm, pnpm, or another Node package manager.
 - Wrangler config: bind `PUBLIC_LINKS`, `ROOMS`, and `REGISTRY`, and add
   `new_sqlite_classes` migrations for `PublicLink`, `Room`, and `Registry`.
@@ -158,7 +158,7 @@ also accepted for programmatic access.
 1. Install dependencies.
 
    ```bash
-   bun install
+   vp install --frozen-lockfile
    ```
 
 2. Create a local admin token.
@@ -170,13 +170,13 @@ also accepted for programmatic access.
 3. Generate Worker types after dependencies are installed.
 
    ```bash
-   bun run types
+   vp run types
    ```
 
 4. Run the local Worker.
 
    ```bash
-   bun run dev
+   vp run dev
    ```
 
 5. Verify the Worker is alive.
@@ -681,7 +681,7 @@ Issue a token and render a terminal QR code:
 ```bash
 SHORT_LINK_ADMIN_BASE_URL=http://localhost:8787 \
 SHORT_LINK_ADMIN_TOKEN=local-admin-token \
-bun run token:issue --link summer-event --ttl 1h --room room-a --label staff --max-uses 10
+vp run token:issue --link summer-event --ttl 1h --room room-a --label staff --max-uses 10
 ```
 
 Set room content:
@@ -689,7 +689,7 @@ Set room content:
 ```bash
 SHORT_LINK_ADMIN_BASE_URL=http://localhost:8787 \
 SHORT_LINK_ADMIN_TOKEN=local-admin-token \
-bun run room:set --room room-a --title "Summer Event" --body "Welcome"
+vp run room:set --room room-a --title "Summer Event" --body "Welcome"
 ```
 
 Switch the room behind a stable link:
@@ -697,7 +697,7 @@ Switch the room behind a stable link:
 ```bash
 SHORT_LINK_ADMIN_BASE_URL=http://localhost:8787 \
 SHORT_LINK_ADMIN_TOKEN=local-admin-token \
-bun run link:switch --link summer-event --room room-b
+vp run link:switch --link summer-event --room room-b
 ```
 
 The current CLI supports issue, room update, and room switch. Use the API
@@ -772,7 +772,7 @@ because Durable Object namespaces are not globally enumerable by this package.
 1. Set the production admin secret.
 
    ```bash
-   bunx wrangler secret put ADMIN_API_TOKEN
+   vp exec wrangler secret put ADMIN_API_TOKEN
    ```
 
 2. Confirm `PUBLIC_BASE_URL` in `wrangler.jsonc` matches the deployed route or
@@ -781,13 +781,13 @@ because Durable Object namespaces are not globally enumerable by this package.
 3. Run a dry run.
 
    ```bash
-   bun run deploy:dry-run
+   vp run deploy:dry-run
    ```
 
 4. Deploy.
 
    ```bash
-   bun run deploy
+   vp run deploy
    ```
 
 5. Verify the deployed Worker.
@@ -804,7 +804,7 @@ because Durable Object namespaces are not globally enumerable by this package.
 Run before handing off code changes:
 
 ```bash
-bun run check
+vp run check
 ```
 
 For documentation-only changes, at minimum review the changed Markdown and make
